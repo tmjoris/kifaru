@@ -13,19 +13,19 @@ on:
     inputs:
       base_url:
         description: API address
-        default: https://kifaru-api.onrender.com
+        default: https://kifaru-api-msis.onrender.com
       users:
         description: Simulated dashboard users
         default: "1000"
       rows:
         description: History rows per snapshot
-        default: "500"
+        default: "300"
       seconds:
         description: Seconds to hold the load
         default: "90"
       streams:
         description: Live streams to hold as well (0 for none)
-        default: "0"
+        default: "2000"
   push:
     branches: [run-hosted-test]
 
@@ -33,11 +33,11 @@ permissions:
   contents: read
 
 env:
-  BASE: ${{ inputs.base_url || 'https://kifaru-api.onrender.com' }}
+  BASE: ${{ inputs.base_url || 'https://kifaru-api-msis.onrender.com' }}
   USERS: ${{ inputs.users || '1000' }}
-  ROWS: ${{ inputs.rows || '500' }}
+  ROWS: ${{ inputs.rows || '300' }}
   HOLD_SECONDS: ${{ inputs.seconds || '90' }}
-  STREAMS: ${{ inputs.streams || '0' }}
+  STREAMS: ${{ inputs.streams || '2000' }}
 
 jobs:
   load:
