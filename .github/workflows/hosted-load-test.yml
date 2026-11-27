@@ -111,7 +111,7 @@ jobs:
       - name: Hold live streams
         if: ${{ env.STREAMS != '0' }}
         run: |
-          go run ./load/sseload -base "$BASE" -tokens load/tokens.json -n "$STREAMS" -rate 200 -hold 60s | tee results/streams.txt
+          set -o pipefail; (cd load/sseload && go run . -base "$BASE" -tokens ../tokens.json -n "$STREAMS" -rate 200 -hold 60s) | tee results/streams.txt
 
       - name: Server metrics after
         if: always()
